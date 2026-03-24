@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Master Worksheet | Muhammad Shahzad</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #f8fafc; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .card { background: white; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); }
+        .input-underline { 
+            border-bottom: 2px solid #cbd5e1; 
+            outline: none; 
+            transition: all 0.3s; 
+            background: transparent;
+        }
+        .input-underline:focus { border-color: #4f46e5; background-color: #f5f3ff; }
+        
+        /* Red Bold 40PX Score Circle */
+        .score-circle {
+            width: 200px;
+            height: 200px;
+            border: 8px solid #dc2626;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            color: #dc2626;
+            font-weight: bold;
+            font-size: 40px;
+            text-align: center;
+            line-height: 1.1;
+            flex-direction: column;
+            background: white;
+        }
+        
+        .correct-input { border-color: #10b981 !important; color: #059669; font-weight: bold; }
+        .wrong-input { border-color: #ef4444 !important; color: #dc2626; font-weight: bold; }
+        .cross-mark { color: #dc2626; font-weight: bold; margin-left: 8px; font-size: 1.4rem; }
+        
+        #message-box { display: none; }
+        .locked-option { opacity: 0.7; cursor: not-allowed !important; }
+
+        @media print { .no-print { display: none; } }
+    </style>
+</head>
+<body class="p-4 md:p-10 text-slate-800">
+
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- Header -->
+        <header class="text-center bg-white p-8 rounded-xl shadow-sm border-b-8 border-indigo-600">
+            <h1 class="text-2xl font-bold uppercase text-slate-800 tracking-tight">PREPARATORY STUDIES CENTER</h1>
+            <h2 class="text-lg font-semibold text-slate-700 underline italic">General Foundation Program – GE 3</h2>
+            
+            <div class="mt-4">
+                <p class="text-xl font-bold text-indigo-700">Muhammad Shahzad</p>
+                <p class="text-sm font-medium text-slate-500 italic">UTAS-Ibra_PSC_GE 3_Relative Clauses_Spring_2025-2026</p>
+            </div>
+            
+            <p class="text-slate-600 font-black mt-6 text-2xl uppercase tracking-widest">Grammar Review: Adverbs, Adjectives & Present Perfect</p>
+            
+            <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6 no-print text-left">
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Student Name:</label>
+                    <input type="text" id="student-name" class="border-b-2 border-slate-200 p-2 outline-none focus:border-indigo-500 bg-transparent">
+                </div>
+                <div class="flex flex-col">
+                    <label class="text-xs font-bold text-gray-500 uppercase tracking-widest">Group / Date:</label>
+                    <input type="text" id="student-id" class="border-b-2 border-slate-200 p-2 outline-none focus:border-indigo-500 bg-transparent">
+                </div>
+            </div>
+        </header>
+
+        <!-- TOP SCORE AREA (Hidden until submission) -->
+        <div id="top-result-area" class="hidden text-center bg-white p-8 rounded-xl shadow-lg border-4 border-red-100">
+            <div class="score-circle">
+                <span class="text-xs uppercase text-slate-500 font-normal">Score</span>
+                <span id="top-score-text">0 / 35</span>
+            </div>
+            <p class="text-slate-600 font-bold text-lg">Results Submitted.</p>
+            <p class="text-slate-500 text-sm mt-2 italic">Incorrect answers are marked with ❌. Discuss your mistakes with Professor Shahzad.</p>
+        </div>
+
+        <!-- Validation Message -->
+        <div id="message-box" class="bg-amber-50 border-l-8 border-amber-500 text-amber-800 p-5 rounded-lg shadow-md no-print">
+            <p class="font-black text-lg">Incomplete Worksheet!</p>
+            <p>You must answer all multiple choice, fill in every blank, and complete the writing sections before submitting.</p>
+        </div>
+
+        <!-- PRACTICE: ADVERBS -->
+        <section class="card p-8">
+            <h3 class="bg-indigo-600 text-white px-4 py-2 font-bold rounded mb-6 uppercase tracking-wider">Practice: Adverbs (LO 6)</h3>
+            <p class="italic text-gray-500 mb-6 font-medium">Choose the most suitable adverb from the options provided.</p>
+            <div class="space-y-6">
+                <!-- Q1-10 Adverbs -->
+                <div class="q-block">
+                    1. She has <select data-ans="already" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="already">already</option><option value="next">next</option><option value="however">however</option></select> finished her project. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    2. <select data-ans="Finally" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="Finally">Finally</option><option value="Probably">Probably</option><option value="Recently">Recently</option></select>, I would like to thank everyone for coming. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    3. I haven’t seen him <select data-ans="since" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="since">since</option><option value="first">first</option><option value="probably">probably</option></select> last summer. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    4. It was raining. <select data-ans="Therefore" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="Moreover">Moreover</option><option value="Therefore">Therefore</option><option value="Quite">Quite</option></select>, we decided to cancel the picnic. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    5. He will <select data-ans="probably" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="then">then</option><option value="probably">probably</option><option value="since">since</option></select> pass the exam with some revision. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    6. Car sales fell <select data-ans="sharply" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="however">however</option><option value="sharply">sharply</option><option value="in addition">in addition</option></select> in the final quarter of the year. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    7. After a period of stability, the figures <select data-ans="slightly" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="slightly">slightly</option><option value="since">since</option><option value="probably">probably</option></select> declined. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    8. Online shopping is fast. <select data-ans="Nevertheless" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="Furthermore">Furthermore</option><option value="Similarly">Similarly</option><option value="Nevertheless">Nevertheless</option></select>, some people prefer souqs. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    9. Regular exercise helps. <select data-ans="Furthermore" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="Furthermore">Furthermore</option><option value="By contrast">By contrast</option><option value="Firstly">Firstly</option></select>, it improves mental health. <span class="indicator"></span>
+                </div>
+                <div class="q-block">
+                    10. EV sales rose. <select data-ans="Similarly" class="input-underline q-select" onchange="lockSelect(this)"><option value="">-Select-</option><option value="Similarly">Similarly</option><option value="However">However</option><option value="In addition">In addition</option></select>, hybrid car sales also increased. <span class="indicator"></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- TASK 1: ADJECTIVES -->
+        <section class="card p-8">
+            <h3 class="bg-indigo-600 text-white px-4 py-2 font-bold rounded mb-6 uppercase tracking-wider">Task 1: Adjective Forms</h3>
+            <p class="italic text-gray-500 mb-6 font-medium">Complete with the correct form of adjectives given in parentheses.</p>
+            <div class="space-y-6">
+                <div class="q-block">11. The Burj Khalifa is the <input type="text" data-ans="tallest" class="input-underline w-32 text-center q-text"> (tall) building in the world. <span class="indicator"></span></div>
+                <div class="q-block">12. My cap is <input type="text" data-ans="more expensive" class="input-underline w-40 text-center q-text"> (expensive) than my dishdasha. <span class="indicator"></span></div>
+                <div class="q-block">13. Watching television makes me <input type="text" data-ans="happier" class="input-underline w-32 text-center q-text"> (happy) than doing homework. <span class="indicator"></span></div>
+                <div class="q-block">14. Of all the souqs, Muttrah is the <input type="text" data-ans="busiest" class="input-underline w-32 text-center q-text">. (busy) <span class="indicator"></span></div>
+                <div class="q-block">15. Sur is <input type="text" data-ans="more humid" class="input-underline w-40 text-center q-text"> than Nizwa during summer. (humid) <span class="indicator"></span></div>
+                <div class="q-block">16. Hamed is very <input type="text" data-ans="generous" class="input-underline w-32 text-center q-text">; he helps others. (generous) <span class="indicator"></span></div>
+                <div class="q-block">17. Mountains are <input type="text" data-ans="more difficult" class="input-underline w-40 text-center q-text"> than the coast. (difficult) <span class="indicator"></span></div>
+                <div class="q-block">18. This halwa tastes <input type="text" data-ans="better" class="input-underline w-32 text-center q-text"> than the other. (good) <span class="indicator"></span></div>
+                <div class="q-block">19. To me, math is the <input type="text" data-ans="most complex" class="input-underline w-40 text-center q-text"> of all subjects. (complex) <span class="indicator"></span></div>
+                <div class="q-block">20. Modern medicine is <input type="text" data-ans="more effective" class="input-underline w-40 text-center q-text"> than traditional. (effective) <span class="indicator"></span></div>
+            </div>
+        </section>
+
+        <!-- TASK 2: GRADABLE VS NON-GRADABLE -->
+        <section class="card p-8">
+            <h3 class="bg-indigo-600 text-white px-4 py-2 font-bold rounded mb-6 uppercase tracking-wider">Task 2: Gradable vs Non-gradable</h3>
+            <div class="space-y-8">
+                <div class="q-block border-b pb-4">
+                    <p class="font-medium mb-3">21. In July, the weather in Muscat is usually <b>hot</b>.</p>
+                    <div class="flex gap-6">
+                        <label><input type="radio" name="g1" value="gradable" data-correct="true" onchange="lockGroup('g1')"> Gradable</label>
+                        <label><input type="radio" name="g1" value="nongradable" onchange="lockGroup('g1')"> Non-gradable</label>
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+                <div class="q-block border-b pb-4">
+                    <p class="font-medium mb-3">22. Her recitation of the poem was <b>perfect</b>.</p>
+                    <div class="flex gap-6">
+                        <label><input type="radio" name="g2" value="gradable" onchange="lockGroup('g2')"> Gradable</label>
+                        <label><input type="radio" name="g2" value="nongradable" data-correct="true" onchange="lockGroup('g2')"> Non-gradable</label>
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+                <div class="q-block border-b pb-4">
+                    <p class="font-medium mb-3">23. The water in Wadi Bani Khalid was <b>freezing</b>.</p>
+                    <div class="flex gap-6">
+                        <label><input type="radio" name="g3" value="gradable" onchange="lockGroup('g3')"> Gradable</label>
+                        <label><input type="radio" name="g3" value="nongradable" data-correct="true" onchange="lockGroup('g3')"> Non-gradable</label>
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+                <div class="q-block border-b pb-4">
+                    <p class="font-medium mb-3">24. The people of Ibra are very <b>friendly</b>.</p>
+                    <div class="flex gap-6">
+                        <label><input type="radio" name="g4" value="gradable" data-correct="true" onchange="lockGroup('g4')"> Gradable</label>
+                        <label><input type="radio" name="g4" value="nongradable" onchange="lockGroup('g4')"> Non-gradable</label>
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+                <div class="q-block border-b pb-4">
+                    <p class="font-medium mb-3">25. Due to exhaustion, my friend fell <b>unconscious</b>.</p>
+                    <div class="flex gap-6">
+                        <label><input type="radio" name="g5" value="gradable" onchange="lockGroup('g5')"> Gradable</label>
+                        <label><input type="radio" name="g5" value="nongradable" data-correct="true" onchange="lockGroup('g5')"> Non-gradable</label>
+                        <span class="indicator"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PART C: PRESENT PERFECT completion -->
+        <section class="card p-8">
+            <h3 class="bg-indigo-600 text-white px-4 py-2 font-bold rounded mb-6 uppercase tracking-wider">Part 3: Present Perfect (LO 4a)</h3>
+            
+            <div class="mb-8 p-4 bg-slate-50 rounded-lg">
+                <p class="font-bold mb-2">Part A: Spot the Pattern. Write the form formula here:</p>
+                <textarea id="pattern-box" class="w-full border-2 border-dashed border-slate-300 p-4 rounded-lg focus:border-indigo-400 outline-none h-20" placeholder="e.g., Subject + have/has + V3..."></textarea>
+            </div>
+
+            <p class="font-bold mb-4 border-b pb-2">Part C: Complete the sentences (10 Marks)</p>
+            <div class="space-y-6">
+                <div class="q-block">26. I <input type="text" data-ans="have never tried" class="input-underline w-48 text-center q-text" placeholder="(never / try)"> Turkish coffee. <span class="indicator"></span></div>
+                <div class="q-block">27. She <input type="text" data-ans="has visited" class="input-underline w-40 text-center q-text" placeholder="(visit)"> Dubai twice. <span class="indicator"></span></div>
+                <div class="q-block">28. We <input type="text" data-ans="have already seen" class="input-underline w-48 text-center q-text" placeholder="(already / see)"> that movie. <span class="indicator"></span></div>
+                <div class="q-block">29. Have you <input type="text" data-ans="finished" class="input-underline w-32 text-center q-text" placeholder="(finish)"> your homework? <span class="indicator"></span></div>
+                <div class="q-block">30. They <input type="text" data-ans="have not been|haven't been" class="input-underline w-40 text-center q-text" placeholder="(not / be)"> to France. <span class="indicator"></span></div>
+                <div class="q-block">31. He <input type="text" data-ans="has just called" class="input-underline w-40 text-center q-text" placeholder="(just / call)"> his friend. <span class="indicator"></span></div>
+                <div class="q-block">32. My parents <input type="text" data-ans="have lived" class="input-underline w-40 text-center q-text" placeholder="(live)"> in Oman for 10 years. <span class="indicator"></span></div>
+                <div class="q-block">33. The teacher <input type="text" data-ans="has not checked|hasn't checked" class="input-underline w-48 text-center q-text" placeholder="(not / check)"> our work yet. <span class="indicator"></span></div>
+                <div class="q-block">34. How many times <input type="text" data-ans="have" class="input-underline w-20 text-center q-text"> you <input type="text" data-ans="met" class="input-underline w-24 text-center q-text"> him? (meet) <span class="indicator"></span></div>
+                <div class="q-block">35. We <input type="text" data-ans="have forgotten" class="input-underline w-40 text-center q-text" placeholder="(forget)"> to bring the tickets. <span class="indicator"></span></div>
+            </div>
+
+            <div class="mt-10">
+                <p class="font-bold mb-4">Part D: Short Writing (Write 5 sentences using I have... / I haven't...):</p>
+                <div class="space-y-4">
+                    <textarea class="w-full border-b focus:border-indigo-400 outline-none h-12 q-writing" placeholder="1."></textarea>
+                    <textarea class="w-full border-b focus:border-indigo-400 outline-none h-12 q-writing" placeholder="2."></textarea>
+                    <textarea class="w-full border-b focus:border-indigo-400 outline-none h-12 q-writing" placeholder="3."></textarea>
+                    <textarea class="w-full border-b focus:border-indigo-400 outline-none h-12 q-writing" placeholder="4."></textarea>
+                    <textarea class="w-full border-b focus:border-indigo-400 outline-none h-12 q-writing" placeholder="5."></textarea>
+                </div>
+            </div>
+        </section>
+
+        <!-- SUBMIT -->
+        <div class="text-center pb-10 no-print">
+            <button id="submit-btn" onclick="checkMasterWorksheet()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-5 px-16 rounded-full shadow-2xl transition transform active:scale-95 text-xl uppercase tracking-widest">
+                Submit Worksheet
+            </button>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center pb-20 text-slate-400 text-xs italic border-t border-slate-200 pt-10">
+            Official Reference: Muhammad Shahzad Utas Ibra 2026 _Ge3
+        </footer>
+
+    </div>
+
+    <script>
+        function lockGroup(name) {
+            const options = document.getElementsByName(name);
+            options.forEach(opt => {
+                if (!opt.checked) opt.disabled = true;
+                opt.parentElement.classList.add('locked-option');
+            });
+        }
+
+        function lockSelect(el) {
+            if(el.value !== "") {
+                el.disabled = true;
+                el.classList.add('font-bold', 'text-indigo-600');
+            }
+        }
+
+        function checkMasterWorksheet() {
+            const totalObjectiveQ = 35;
+            let finalScore = 0;
+            let incomplete = false;
+
+            const textInputs = document.querySelectorAll('.q-text');
+            const selectInputs = document.querySelectorAll('.q-select');
+            const writingInputs = document.querySelectorAll('.q-writing');
+            const radioGroups = ['g1', 'g2', 'g3', 'g4', 'g5'];
+            const patternBox = document.getElementById('pattern-box');
+
+            // Verification
+            textInputs.forEach(i => { if(i.value.trim() === "") incomplete = true; });
+            selectInputs.forEach(s => { if(s.value === "") incomplete = true; });
+            writingInputs.forEach(w => { if(w.value.trim() === "") incomplete = true; });
+            radioGroups.forEach(g => {
+                let checked = false;
+                document.getElementsByName(g).forEach(r => { if(r.checked) checked = true; });
+                if(!checked) incomplete = true;
+            });
+            if(patternBox.value.trim() === "") incomplete = true;
+
+            const msg = document.getElementById('message-box');
+            if(incomplete) {
+                msg.style.display = 'block';
+                window.scrollTo({ top: msg.offsetTop - 50, behavior: 'smooth' });
+                return;
+            }
+            msg.style.display = 'none';
+
+            // Scoring
+            const blocks = document.querySelectorAll('.q-block');
+            blocks.forEach((block) => {
+                const indicator = block.querySelector('.indicator');
+                let blockIsCorrect = true;
+
+                // Check Text
+                const texts = block.querySelectorAll('.q-text');
+                texts.forEach(input => {
+                    const userVal = input.value.trim().toLowerCase().replace(/[.,?!]/g, "");
+                    const possible = input.getAttribute('data-ans').toLowerCase().split('|').map(a => a.trim().replace(/[.,?!]/g, ""));
+                    input.disabled = true;
+                    if (possible.includes(userVal)) {
+                        input.classList.add('correct-input');
+                    } else {
+                        input.classList.add('wrong-input');
+                        blockIsCorrect = false;
+                    }
+                });
+
+                // Check Selects
+                const selects = block.querySelectorAll('.q-select');
+                selects.forEach(sel => {
+                    const userVal = sel.value;
+                    const correctVal = sel.getAttribute('data-ans');
+                    sel.disabled = true;
+                    if(userVal === correctVal) {
+                        sel.classList.add('correct-input');
+                    } else {
+                        sel.classList.add('wrong-input');
+                        blockIsCorrect = false;
+                    }
+                });
+
+                // Check Radios
+                const radios = block.querySelectorAll('input[type="radio"]');
+                if(radios.length > 0) {
+                    let radioCorrect = false;
+                    radios.forEach(r => {
+                        r.disabled = true;
+                        if(r.checked && r.hasAttribute('data-correct')) radioCorrect = true;
+                    });
+                    if(!radioCorrect) blockIsCorrect = false;
+                }
+
+                if (blockIsCorrect) {
+                    finalScore++;
+                } else if (indicator) {
+                    indicator.innerHTML = '<span class="cross-mark">❌</span>';
+                }
+            });
+
+            patternBox.disabled = true;
+            writingInputs.forEach(w => w.disabled = true);
+
+            // Display Score
+            document.getElementById('top-score-text').innerText = finalScore + " / " + totalObjectiveQ;
+            document.getElementById('top-result-area').classList.remove('hidden');
+            document.getElementById('submit-btn').classList.add('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
